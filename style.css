@@ -271,43 +271,96 @@ th {
 
 .hero {
 	position: relative;
-	isolation: isolate;
 	overflow: hidden;
+	/* Most of the first screen, but never taller than the 16:9 video is at this width: its sides are not cut */
+	height: min(88vh, 56.25vw);
+	height: min(88svh, 56.25vw);
+	min-height: 30rem;
 	background: #0e3a66;
 	color: #ffffff;
 }
 
-.hero-art {
+.hero-video {
 	position: absolute;
 	inset: 0;
-	z-index: -2;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	object-position: 30% 55%;
+	/* What is cut is cut mostly off the top: the trailer's captions run along its bottom edge */
+	object-position: 50% 80%;
 }
 
-.hero::after {
-	content: "";
+/* The trailer has its own titles (top) and captions (bottom left): the page's text keeps to the bottom right */
+.hero-card {
 	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: linear-gradient(270deg, rgba(8, 30, 56, 0.86) 0%, rgba(8, 30, 56, 0.66) 38%, rgba(8, 30, 56, 0) 72%);
+	right: clamp(1.25rem, 3vw, 3rem);
+	bottom: clamp(2.5rem, 7vh, 4.5rem);
+	width: min(27rem, calc(100% - 2.5rem));
+	padding: 1.5rem 1.75rem 1.6rem;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 0.75rem;
+	background: rgba(8, 30, 56, 0.72);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
 }
 
-.hero .wrap {
-	padding-top: clamp(3.5rem, 9vw, 7rem);
-	padding-bottom: clamp(3.5rem, 9vw, 7rem);
+.hero-controls {
+	position: absolute;
+	top: 1rem;
+	right: clamp(1.25rem, 3vw, 3rem);
+	display: flex;
+	gap: 0.5rem;
 }
 
-.hero-text {
-	width: min(100%, 31rem);
-	margin-left: auto;
+.hero-controls[hidden] {
+	display: none;
+}
+
+.hero-controls button {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	background: rgba(8, 30, 56, 0.6);
+	color: #ffffff;
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+.hero-controls button:hover,
+.hero-controls button:focus-visible {
+	background: rgba(8, 30, 56, 0.9);
+}
+
+.hero-controls svg {
+	width: 1.35rem;
+	height: 1.35rem;
+	fill: currentColor;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.hero-controls .i-play,
+.hero-controls .i-muted,
+.hero-controls.is-paused .i-pause,
+.hero-controls.is-muted .i-sound {
+	display: none;
+}
+
+.hero-controls.is-paused .i-play,
+.hero-controls.is-muted .i-muted {
+	display: block;
 }
 
 .kicker {
-	margin: 0 0 0.6rem;
-	font-size: 0.9rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -315,10 +368,10 @@ th {
 }
 
 .hero h1 {
-	margin: 0 0 1rem;
-	font-size: clamp(2.5rem, 6.2vw, 4.2rem);
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.9rem, 3.4vw, 2.6rem);
 	font-weight: 800;
-	line-height: 1.05;
+	line-height: 1.1;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
@@ -330,14 +383,14 @@ th {
 .hero h1 .latin {
 	display: block;
 	margin-top: 0.5em;
-	font-size: 0.42em;
+	font-size: 0.45em;
 	letter-spacing: 0.3em;
 	opacity: 0.85;
 }
 
 .tagline {
-	margin: 0 0 1.75rem;
-	font-size: 1.2rem;
+	margin: 0 0 1.25rem;
+	font-size: 1.05rem;
 	line-height: 1.55;
 }
 
@@ -405,6 +458,15 @@ th {
 	line-height: 1.1;
 }
 
+.stats .more {
+	margin-left: 0.4em;
+	color: var(--accent);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
 .feature {
 	display: grid;
 	grid-template-columns: 1.25fr 1fr;
@@ -463,16 +525,37 @@ th {
 }
 
 @media (max-width: 52rem) {
-	.hero-art {
-		object-position: 22% 55%;
+	.hero {
+		height: auto;
+		min-height: 0;
 	}
 
-	.hero::after {
-		background: rgba(8, 30, 56, 0.66);
+	.hero-video {
+		position: static;
+		display: block;
+		height: auto;
+		aspect-ratio: 16 / 9;
 	}
 
-	.hero-text {
-		margin-left: 0;
+	.hero-card {
+		position: static;
+		width: auto;
+		padding: 1.5rem 1.25rem 1.75rem;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.hero-controls {
+		top: 0.6rem;
+		right: 0.6rem;
+	}
+
+	.hero-controls button {
+		width: 2.4rem;
+		height: 2.4rem;
 	}
 
 	.stats {

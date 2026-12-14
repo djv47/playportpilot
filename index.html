@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="home.js" defer></script>
 </head>
 <body class="home">
 <header class="site-header">
@@ -37,25 +38,33 @@
 
 <main>
 	<section class="hero">
-		<img class="hero-art" src="img/hero.jpg" width="1760" height="990" alt="" fetchpriority="high">
-		<div class="wrap">
-			<div class="hero-text">
-				<p class="kicker">A ship-piloting arcade game</p>
-				<h1>Port Pilot</h1>
-				<p class="tagline">Board as the harbour pilot and take giant ships the last few miles: through busy
-				fairways, past the traffic and alongside the berth.</p>
-				<p class="cta">
-					<a class="button" href="https://store.epicgames.com/p/port-pilot-2e4fdf" rel="noopener">Epic Games Store</a>
-					<span class="cta-note">Coming soon for Windows and macOS</span>
-				</p>
-			</div>
+		<video class="hero-video" src="video/trailer.mp4" poster="img/poster.jpg" width="1280" height="720"
+			autoplay muted loop playsinline preload="metadata" aria-label="The trailer of Port Pilot"></video>
+		<div class="hero-controls" hidden>
+			<button type="button" data-act="play" data-on="Pause the video" data-off="Play the video">
+						<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+						<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+			</button>
+			<button type="button" data-act="sound" data-on="Turn the sound off" data-off="Turn the sound on">
+						<svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5m0-5l-5 5" /></svg>
+						<svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+			</button>
+		</div>
+		<div class="hero-card">
+			<p class="kicker">A ship-piloting arcade game</p>
+			<h1>Port Pilot</h1>
+			<p class="tagline">Board as the harbour pilot and take giant ships the last few miles: through busy fairways, past the traffic and alongside the berth.</p>
+			<p class="cta">
+				<a class="button" href="https://store.epicgames.com/p/port-pilot-2e4fdf" rel="noopener">Epic Games Store</a>
+				<span class="cta-note">Coming soon for Windows and macOS</span>
+			</p>
 		</div>
 	</section>
 
 	<div class="wrap">
 		<ul class="stats" aria-label="The game in figures">
-			<li><strong>7</strong> ports from the real map</li>
-			<li><strong>10</strong> ships to sail</li>
+			<li><strong>7<span class="more">and more</span></strong> ports from the real map</li>
+			<li><strong>10<span class="more">and more</span></strong> ships to sail</li>
 			<li><strong>8</strong> ranks, Cadet to Harbour Master</li>
 			<li><strong>25</strong> achievements</li>
 		</ul>
@@ -136,13 +145,15 @@
 				<span class="cta-note">Single-player · Windows and macOS · Coming soon</span>
 			</p>
 			<p class="fine">Port Pilot is a game. Its charts are made for play and must not be used for navigation.</p>
+			<p class="fine">Trailer music: 'Journeys' by Scott Buckley, released under CC-BY 4.0.
+			<a href="https://www.scottbuckley.com.au" rel="noopener">www.scottbuckley.com.au</a></p>
 		</section>
 	</div>
 </main>
 
 <footer class="site-footer">
 	<div class="wrap">
-		<span>Port Pilot · djv47</span>
+		<span>Port Pilot · dj47</span>
 		<a href="privacy.html">Privacy Policy</a>
 		<a href="support.html">Support</a>
 		<a href="mailto:support@playportpilot.boats">support@playportpilot.boats</a>
