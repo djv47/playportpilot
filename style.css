@@ -372,24 +372,25 @@ th {
 }
 
 .hero h1 {
-	margin: 0 0 0.75rem;
-	font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+	margin: 0 0 0.9rem;
+	font-size: 1.5rem;
 	font-weight: 800;
-	line-height: 1.1;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	line-height: 1.2;
 }
 
-.hero h1:lang(zh-Hans) {
-	letter-spacing: 0.06em;
-}
-
-.hero h1 .latin {
+/* The name is the logo (img/logo.svg, the store's product logo cut to its ink); its alt text is the heading */
+.hero-logo {
 	display: block;
-	margin-top: 0.5em;
-	font-size: 0.45em;
+	width: min(100%, 19rem);
+	height: auto;
+	filter: drop-shadow(0 1px 2px rgba(4, 18, 36, 0.7)) drop-shadow(0 0 12px rgba(4, 18, 36, 0.45));
+}
+
+/* The game's name in the page's own language, under the English logo */
+.hero h1 .native {
+	display: block;
+	margin-top: 0.6rem;
 	letter-spacing: 0.3em;
-	opacity: 0.85;
 }
 
 .tagline {
@@ -549,6 +550,10 @@ th {
 		border-radius: 0;
 		background: none;
 		text-shadow: none;
+	}
+
+	.hero-logo {
+		filter: none;
 	}
 
 	.hero-controls {
