@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Port Pilot</title>
+<meta name="description" content="How to get help with Port Pilot: the support address, where your save is, and what to do when achievements don't show up.">
+<link rel="canonical" href="https://playportpilot.boats/support.html">
+<link rel="alternate" hreflang="en" href="https://playportpilot.boats/support.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://playportpilot.boats/zh-cn/support.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="index.html">Port Pilot</a>
+		<nav aria-label="Pages">
+			<a href="index.html">Home</a>
+			<a href="privacy.html">Privacy</a>
+			<a href="support.html" aria-current="page">Support</a>
+			<a href="zh-cn/support.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+	<h1>Support</h1>
+	<p class="lede">Help with Port Pilot.</p>
+
+	<div class="summary">
+		<p><strong>Write to us:</strong>
+		<a href="mailto:support@playportpilot.boats">support@playportpilot.boats</a></p>
+		<p>It helps if you say whether you play on Windows or macOS, what you were doing when the problem
+		happened, and what you saw. For a problem we can't see from a description, attach the game's log
+		file (<a href="#log">below</a>).</p>
+	</div>
+
+	<h2 id="saves">Where is my save?</h2>
+	<p>The game keeps its files on your computer, in its own folder in your user profile:</p>
+	<div class="table-scroll">
+		<table>
+			<thead>
+				<tr><th>System</th><th>Folder</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Windows</td><td><code>%APPDATA%\Godot\app_userdata\Port Pilot\</code></td></tr>
+				<tr><td>macOS</td><td><code>~/Library/Application Support/Godot/app_userdata/Port Pilot/</code></td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>On Windows, paste the path into File Explorer's address bar. On macOS, choose Go › Go to Folder in the
+	Finder and paste it there.</p>
+	<ul>
+		<li><code>career.json</code> is your career: credits, boats, records and achievements.</li>
+		<li><code>settings.json</code> is your settings and key bindings.</li>
+	</ul>
+
+	<h2 id="backup">Backing up or moving to another computer</h2>
+	<p>The save is not stored online. To back it up, or to carry on with your career on another computer, copy
+	<code>career.json</code> (and <code>settings.json</code> if you like) to the same folder there while the
+	game is closed. Your achievements come back from your store account by themselves; your credits, boats
+	and records are only in <code>career.json</code>.</p>
+
+	<h2 id="lost">My career has started over</h2>
+	<p>If the game finds a save it can't read, it does not overwrite it: it moves it aside in the same folder
+	as <code>career.json.unreadable-</code> followed by the date and time, and starts a new career. Keep that
+	file and send it to us; it can often be repaired.</p>
+
+	<h2 id="achievements">Achievements don't show on my Epic account</h2>
+	<p>Achievements are earned in the game first and kept in your save; the game then copies them to your Epic
+	account. If one shows on the game's Career page but not on your account:</p>
+	<ol>
+		<li><strong>Start the game from the Epic Games Launcher.</strong> The game signs in to Epic only when
+			the launcher starts it. Started any other way (the program file directly, a shortcut to it), it
+			plays the same but sends nothing.</li>
+		<li><strong>Check that you are online</strong> and that the launcher is not in offline mode.</li>
+		<li><strong>Close the game and start it again</strong> from the launcher. Every start, the game compares
+			your save with your account and sends whatever the account is missing.</li>
+	</ol>
+	<p>Two things that are as intended:</p>
+	<ul>
+		<li>On macOS there is no Epic overlay, so no unlock notice appears over the game. The achievements are
+			still added to your account.</li>
+		<li>Achievements come from pilot jobs taken from the menu. Outings with your own boats earn none.</li>
+	</ul>
+	<p>If an achievement is still missing after that, write to us and attach the log file.</p>
+
+	<h2 id="log">The game's log file</h2>
+	<p>The game writes a log of each run to the <code>logs</code> folder inside the folder above; the latest
+	is <code>godot.log</code>. It holds technical messages only (among them the lines that say why an
+	achievement could not be sent). Attach it to your e-mail when you report a problem.</p>
+
+	<h2 id="privacy">Your data</h2>
+	<p>What the game stores and sends is set out in the <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<span>Port Pilot · djv47</span>
+		<a href="privacy.html">Privacy Policy</a>
+		<a href="support.html">Support</a>
+		<a href="mailto:support@playportpilot.boats">support@playportpilot.boats</a>
+	</div>
+</footer>
+</body>
+</html>

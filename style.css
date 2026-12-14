@@ -1,0 +1,533 @@
+/* Port Pilot's website: one stylesheet for every page. No scripts, no web fonts, nothing loaded from another host.
+   Light and dark follow the reader's system setting. The home pages (body.home) are wider and open with the
+   harbour picture; the other pages are a column of text. */
+
+:root {
+	color-scheme: light dark;
+	--bg: #f6f8fa;
+	--card: #ffffff;
+	--text: #16202b;
+	--muted: #55626f;
+	--line: #d5dce3;
+	--accent: #0f5c99;
+	--accent-soft: #e4eef7;
+	--button: #0e3a66;
+	--button-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #0e1620;
+		--card: #15202c;
+		--text: #e6ecf2;
+		--muted: #9aa8b6;
+		--line: #2a3948;
+		--accent: #6db6ee;
+		--accent-soft: #1b2c3d;
+		--button: #6db6ee;
+		--button-text: #0e1620;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei",
+		"Noto Sans CJK SC", sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.65;
+}
+
+.wrap {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+/* The bar at the top: the game's name, the pages, the other language */
+
+.site-header {
+	border-bottom: 1px solid var(--line);
+	background: var(--card);
+}
+
+.site-header .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 1.25rem;
+	padding-top: 0.9rem;
+	padding-bottom: 0.9rem;
+}
+
+.brand {
+	margin-right: auto;
+	color: var(--text);
+	font-weight: 700;
+	font-size: 1.15rem;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+}
+
+.brand::before {
+	content: "";
+	display: inline-block;
+	width: 1.15em;
+	height: 1.15em;
+	margin-right: 0.5em;
+	vertical-align: -0.2em;
+	background: url("favicon.svg") center / contain no-repeat;
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.1rem;
+}
+
+nav a {
+	color: var(--muted);
+	text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current="page"] {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+/* The page */
+
+main {
+	padding-top: 2.25rem;
+	padding-bottom: 3rem;
+}
+
+h1 {
+	margin: 0 0 0.4rem;
+	font-size: 2rem;
+	line-height: 1.2;
+}
+
+
+.lede {
+	margin: 0 0 1.5rem;
+	color: var(--muted);
+	font-size: 1.15rem;
+}
+
+h2 {
+	margin: 2.25rem 0 0.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--line);
+	font-size: 1.3rem;
+	line-height: 1.3;
+}
+
+h3 {
+	margin: 1.5rem 0 0.25rem;
+	font-size: 1.08rem;
+}
+
+p,
+ul,
+ol {
+	margin: 0 0 1rem;
+}
+
+ul,
+ol {
+	padding-left: 1.4rem;
+}
+
+li {
+	margin-bottom: 0.35rem;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+
+code {
+	padding: 0.1em 0.35em;
+	border-radius: 0.3em;
+	background: var(--accent-soft);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 0.9em;
+	overflow-wrap: anywhere;
+}
+
+.note,
+.summary {
+	margin: 1.25rem 0;
+	padding: 1rem 1.15rem;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--accent);
+	border-radius: 0.4rem;
+	background: var(--card);
+}
+
+.note > :last-child,
+.summary > :last-child {
+	margin-bottom: 0;
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.4rem 1.25rem;
+	margin: 1.5rem 0;
+	padding: 1rem 1.15rem;
+	border: 1px solid var(--line);
+	border-radius: 0.4rem;
+	background: var(--card);
+}
+
+.facts dt {
+	color: var(--muted);
+}
+
+.facts dd {
+	margin: 0;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.links li {
+	margin: 0;
+}
+
+.links a {
+	display: inline-block;
+	padding: 0.55rem 1.1rem;
+	border: 1px solid var(--accent);
+	border-radius: 0.4rem;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.links a:hover,
+.links a:focus-visible {
+	background: var(--accent-soft);
+}
+
+.table-scroll {
+	margin: 0 0 1rem;
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.97rem;
+}
+
+th,
+td {
+	padding: 0.5rem 0.7rem;
+	border: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	background: var(--accent-soft);
+}
+
+.updated {
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+/* The home page: the harbour picture with the game's name, the figures, a picture and a text for each feature */
+
+.home .wrap {
+	max-width: 68rem;
+}
+
+.home main {
+	padding: 0 0 3.5rem;
+}
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background: #0e3a66;
+	color: #ffffff;
+}
+
+.hero-art {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 30% 55%;
+}
+
+.hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(270deg, rgba(8, 30, 56, 0.86) 0%, rgba(8, 30, 56, 0.66) 38%, rgba(8, 30, 56, 0) 72%);
+}
+
+.hero .wrap {
+	padding-top: clamp(3.5rem, 9vw, 7rem);
+	padding-bottom: clamp(3.5rem, 9vw, 7rem);
+}
+
+.hero-text {
+	width: min(100%, 31rem);
+	margin-left: auto;
+}
+
+.kicker {
+	margin: 0 0 0.6rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+
+.hero h1 {
+	margin: 0 0 1rem;
+	font-size: clamp(2.5rem, 6.2vw, 4.2rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.hero h1:lang(zh-Hans) {
+	letter-spacing: 0.06em;
+}
+
+.hero h1 .latin {
+	display: block;
+	margin-top: 0.5em;
+	font-size: 0.42em;
+	letter-spacing: 0.3em;
+	opacity: 0.85;
+}
+
+.tagline {
+	margin: 0 0 1.75rem;
+	font-size: 1.2rem;
+	line-height: 1.55;
+}
+
+.cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.1rem;
+	margin: 0;
+}
+
+.button {
+	display: inline-block;
+	padding: 0.8rem 1.5rem;
+	border-radius: 0.5rem;
+	background: var(--button);
+	color: var(--button-text);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+	filter: brightness(1.12);
+}
+
+.hero .button {
+	background: #ffffff;
+	color: #0e3a66;
+}
+
+.hero .button:hover,
+.hero .button:focus-visible {
+	filter: none;
+	background: #dcebf8;
+}
+
+.cta-note {
+	font-size: 0.95rem;
+	opacity: 0.85;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1rem;
+	margin: 0;
+	padding: 2rem 0 0.5rem;
+	list-style: none;
+	color: var(--muted);
+	font-size: 0.97rem;
+	line-height: 1.35;
+}
+
+.stats li {
+	margin: 0;
+	padding-left: 1rem;
+	border-left: 3px solid var(--accent);
+}
+
+.stats strong {
+	display: block;
+	color: var(--text);
+	font-size: 2.2rem;
+	line-height: 1.1;
+}
+
+.feature {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	align-items: center;
+	gap: 1.5rem 3rem;
+	margin-top: 4rem;
+}
+
+.feature:nth-of-type(even) img {
+	order: 2;
+}
+
+.feature img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+	background: var(--accent-soft);
+}
+
+.feature h2,
+.closing h2 {
+	margin: 0 0 0.75rem;
+	padding: 0;
+	border: 0;
+	font-size: 1.65rem;
+	line-height: 1.25;
+}
+
+.feature p:last-child {
+	margin-bottom: 0;
+}
+
+.closing {
+	margin-top: 4.5rem;
+	padding: 2.25rem 2.5rem;
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+	background: var(--card);
+}
+
+.closing .cta {
+	margin: 1.5rem 0;
+}
+
+.closing .cta-note {
+	color: var(--muted);
+	opacity: 1;
+}
+
+.fine {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.92rem;
+}
+
+@media (max-width: 52rem) {
+	.hero-art {
+		object-position: 22% 55%;
+	}
+
+	.hero::after {
+		background: rgba(8, 30, 56, 0.66);
+	}
+
+	.hero-text {
+		margin-left: 0;
+	}
+
+	.stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.feature {
+		grid-template-columns: 1fr;
+		margin-top: 3rem;
+	}
+
+	.feature:nth-of-type(even) img {
+		order: 0;
+	}
+
+	.closing {
+		padding: 1.5rem 1.25rem;
+	}
+}
+
+/* The foot of the page */
+
+.site-footer {
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+.site-footer .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	padding-top: 1.1rem;
+	padding-bottom: 1.6rem;
+}
+
+.site-footer span:first-child {
+	margin-right: auto;
+}
+
+@media (max-width: 30rem) {
+	body {
+		font-size: 1rem;
+	}
+
+	h1 {
+		font-size: 1.7rem;
+	}
+
+	.facts {
+		grid-template-columns: 1fr;
+		gap: 0.1rem;
+	}
+
+	.facts dd {
+		margin-bottom: 0.6rem;
+	}
+}
