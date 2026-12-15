@@ -1,19 +1,43 @@
 /* Port Pilot's website: one stylesheet for every page. No scripts, no web fonts, nothing loaded from another host.
-   One colour scheme for every reader: sea water, blue-green under the top of the page and deepening to navy further
-   down, with light text. The home pages (body.home) are wider and open with the trailer; the other pages are a
-   column of text. */
+   One colour scheme for every reader: the page is a cut through the sea. What is at its top (on the home pages the
+   trailer, on the others the bar) is above the water; its lower edge, a straight light line, is the surface; the text
+   below is under water,
+   sunlit turquoise just under the surface, then blue, then navy further down, with light text. Nothing in it moves.
+   The home pages (body.home) are wider and open with the trailer; the other pages are a column of text. */
 
 :root {
 	color-scheme: dark;
-	--sea-top: #0f5266;
+	/* The water from the surface down. Text starts no higher than --sea-shallow: the lighter water above it is
+	   too bright for light text, so it is kept clear (WATER_CLEAR below) */
+	--sea-shallow: #08708a;
+	--sea-blue: #0b5791;
+	--sea-mid: #0a3d78;
 	--sea-deep: #0a2548;
+	--water: linear-gradient(var(--sea-shallow), var(--sea-blue) 42rem, var(--sea-mid) 84rem, var(--sea-deep) 128rem);
+	/* The sunlit water under the surface, clear again some way down: a deep one where there is room for it (under
+	   the trailer on a wide screen) and a shallow one where text follows soon (a text page, a narrow screen).
+	   Over them, shafts of light from a sun above the page */
+	--sunlit: linear-gradient(#86f0df, rgba(72, 220, 210, 0.9) 1.5rem, rgba(48, 200, 205, 0.72) 3.5rem,
+		rgba(34, 178, 198, 0.4) 5.5rem, rgba(30, 170, 195, 0.1) 7.5rem, rgba(30, 170, 195, 0) 11rem);
+	--sunlit-shallow: linear-gradient(#86f0df, rgba(72, 220, 210, 0.78) 0.9rem, rgba(48, 200, 205, 0.42) 2.25rem,
+		rgba(30, 170, 195, 0.14) 4rem, rgba(30, 170, 195, 0) 7rem);
+	--shafts: conic-gradient(from 146deg at 64% -16rem,
+		rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.13) 5deg, rgba(255, 255, 255, 0) 10deg,
+		rgba(255, 255, 255, 0) 15deg, rgba(255, 255, 255, 0.09) 18deg, rgba(255, 255, 255, 0) 22deg,
+		rgba(255, 255, 255, 0) 27deg, rgba(255, 255, 255, 0.16) 33deg, rgba(255, 255, 255, 0) 39deg,
+		rgba(255, 255, 255, 0) 42deg, rgba(255, 255, 255, 0.08) 45deg, rgba(255, 255, 255, 0) 49deg,
+		rgba(255, 255, 255, 0) 53deg, rgba(255, 255, 255, 0.12) 58deg, rgba(255, 255, 255, 0) 63deg,
+		rgba(255, 255, 255, 0) 68deg);
+	/* The surface itself: a thin line of light where the water starts */
+	--surface: rgba(255, 255, 255, 0.8);
 	--bg: var(--sea-deep);
-	--card: rgba(255, 255, 255, 0.07);
-	--text: #eef6f8;
-	--muted: #a8c3cc;
-	--line: rgba(255, 255, 255, 0.16);
-	--accent: #7fd6e6;
-	--accent-soft: rgba(255, 255, 255, 0.08);
+	/* Panels are darker than the water around them, not lighter: light text on them stays readable in the shallows */
+	--card: rgba(6, 32, 62, 0.32);
+	--text: #f1f8fa;
+	--muted: #d8e9ee;
+	--line: rgba(255, 255, 255, 0.2);
+	--accent: #c4f1f8;
+	--accent-soft: rgba(6, 32, 62, 0.4);
 	--button: #ffffff;
 	--button-text: #0a2548;
 }
@@ -23,10 +47,10 @@
 }
 
 html {
-	/* The water: one gradient down the whole document, not repeated. It stays blue-green to 52rem (on the home
-	   page that is under the trailer) and reaches navy at 150rem; a longer page is navy from there on */
+	/* The water of a text page: one gradient down the whole document, not repeated, navy from 128rem on. The
+	   home pages lay theirs from under the trailer instead (.sea) */
 	min-height: 100%;
-	background: linear-gradient(var(--sea-top) 52rem, var(--sea-deep) 150rem) no-repeat var(--sea-deep);
+	background: var(--water) no-repeat var(--sea-deep);
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 }
@@ -49,8 +73,49 @@ body {
 /* The bar at the top: the game's name, the pages, the other language */
 
 .site-header {
+	position: relative;
 	border-bottom: 1px solid var(--line);
 	background: #0c2f4d;
+}
+
+/* A text page's surface is the bar's lower edge: the line on it, the sunlit water hanging under it behind the
+   text (WATER_CLEAR: main's padding keeps the text out of the brightest of it) */
+body:not(.home) .site-header {
+	border-bottom: 0;
+}
+
+body:not(.home) .site-header::before,
+.waterline {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 2px;
+	background: var(--surface);
+	pointer-events: none;
+}
+
+body:not(.home) .site-header::after,
+.sea::before {
+	content: "";
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	z-index: -1;
+	height: 30rem;
+	background: var(--sunlit), var(--shafts);
+	/* The shafts fade with depth, most of the way before the text starts */
+	-webkit-mask-image: linear-gradient(#000 4.5rem, rgba(0, 0, 0, 0.36) 8rem, rgba(0, 0, 0, 0) 100%);
+	mask-image: linear-gradient(#000 4.5rem, rgba(0, 0, 0, 0.36) 8rem, rgba(0, 0, 0, 0) 100%);
+	pointer-events: none;
+}
+
+body:not(.home) .site-header::after {
+	background: var(--sunlit-shallow), var(--shafts);
+	-webkit-mask-image: linear-gradient(#000 1.5rem, rgba(0, 0, 0, 0.2) 4.5rem, rgba(0, 0, 0, 0) 100%);
+	mask-image: linear-gradient(#000 1.5rem, rgba(0, 0, 0, 0.2) 4.5rem, rgba(0, 0, 0, 0) 100%);
 }
 
 .site-header .wrap {
@@ -78,7 +143,7 @@ body {
 	height: 1.15em;
 	margin-right: 0.5em;
 	vertical-align: -0.2em;
-	background: url("favicon.svg?v=5") center / contain no-repeat;
+	background: url("favicon.svg?v=6") center / contain no-repeat;
 }
 
 nav {
@@ -102,8 +167,10 @@ nav a[aria-current="page"] {
 
 /* The page */
 
-main {
-	padding-top: 2.25rem;
+/* main.wrap, not main: .wrap's own padding would win over a rule for the element alone */
+main.wrap {
+	/* WATER_CLEAR: the heading starts under the brightest water */
+	padding-top: 3.75rem;
 	padding-bottom: 3rem;
 }
 
@@ -258,7 +325,19 @@ th {
 }
 
 .home main {
-	padding: 0 0 3.5rem;
+	padding: 0;
+}
+
+/* The home pages' water starts under the trailer: .sea holds everything below it */
+.sea {
+	position: relative;
+	z-index: 0;
+	padding-bottom: 3.5rem;
+	background: var(--water) no-repeat var(--sea-deep);
+}
+
+.sea::before {
+	top: 0;
 }
 
 .hero {
@@ -429,7 +508,8 @@ th {
 	grid-template-columns: repeat(4, 1fr);
 	gap: 1rem;
 	margin: 0;
-	padding: 2rem 0 0.5rem;
+	/* WATER_CLEAR: the figures start under the brightest water */
+	padding: 7.5rem 0 0.5rem;
 	list-style: none;
 	color: var(--muted);
 	font-size: 0.97rem;
@@ -516,9 +596,12 @@ th {
 }
 
 @media (max-width: 52rem) {
+	/* The card comes under the video here, so it is under water too: the surface is the video's lower edge and
+	   the sunlit water is behind the card, less deep than on a wide screen so that the name is soon readable */
 	.hero {
 		height: auto;
 		min-height: 0;
+		background: var(--sea-shallow);
 	}
 
 	.hero-video {
@@ -528,14 +611,40 @@ th {
 		aspect-ratio: 16 / 9;
 	}
 
+	.waterline {
+		position: relative;
+		margin-top: -2px;
+	}
+
 	.hero-card {
-		position: static;
+		position: relative;
+		z-index: 0;
+		right: auto;
+		bottom: auto;
 		width: auto;
-		padding: 1.5rem 1.25rem 1.75rem;
+		padding: 3.5rem 1.25rem 1.75rem;
 		border: 0;
 		border-radius: 0;
 		background: none;
 		text-shadow: none;
+	}
+
+	.hero-card::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: -1;
+		height: 7rem;
+		background: var(--sunlit-shallow);
+		pointer-events: none;
+	}
+
+	.sea::before {
+		display: none;
+	}
+
+	.stats {
+		padding-top: 2rem;
 	}
 
 	.hero-logo {
