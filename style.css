@@ -1,32 +1,21 @@
 /* Port Pilot's website: one stylesheet for every page. No scripts, no web fonts, nothing loaded from another host.
-   Light and dark follow the reader's system setting. The home pages (body.home) are wider and open with the
-   harbour picture; the other pages are a column of text. */
+   One colour scheme for every reader: sea water, blue-green under the top of the page and deepening to navy further
+   down, with light text. The home pages (body.home) are wider and open with the trailer; the other pages are a
+   column of text. */
 
 :root {
-	color-scheme: light dark;
-	--bg: #f6f8fa;
-	--card: #ffffff;
-	--text: #16202b;
-	--muted: #55626f;
-	--line: #d5dce3;
-	--accent: #0f5c99;
-	--accent-soft: #e4eef7;
-	--button: #0e3a66;
-	--button-text: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #0e1620;
-		--card: #15202c;
-		--text: #e6ecf2;
-		--muted: #9aa8b6;
-		--line: #2a3948;
-		--accent: #6db6ee;
-		--accent-soft: #1b2c3d;
-		--button: #6db6ee;
-		--button-text: #0e1620;
-	}
+	color-scheme: dark;
+	--sea-top: #0f5266;
+	--sea-deep: #0a2548;
+	--bg: var(--sea-deep);
+	--card: rgba(255, 255, 255, 0.07);
+	--text: #eef6f8;
+	--muted: #a8c3cc;
+	--line: rgba(255, 255, 255, 0.16);
+	--accent: #7fd6e6;
+	--accent-soft: rgba(255, 255, 255, 0.08);
+	--button: #ffffff;
+	--button-text: #0a2548;
 }
 
 * {
@@ -34,13 +23,16 @@
 }
 
 html {
+	/* The water: one gradient down the whole document, not repeated. It stays blue-green to 52rem (on the home
+	   page that is under the trailer) and reaches navy at 150rem; a longer page is navy from there on */
+	min-height: 100%;
+	background: linear-gradient(var(--sea-top) 52rem, var(--sea-deep) 150rem) no-repeat var(--sea-deep);
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 }
 
 body {
 	margin: 0;
-	background: var(--bg);
 	color: var(--text);
 	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei",
 		"Noto Sans CJK SC", sans-serif;
@@ -58,7 +50,7 @@ body {
 
 .site-header {
 	border-bottom: 1px solid var(--line);
-	background: var(--card);
+	background: #0c2f4d;
 }
 
 .site-header .wrap {
@@ -86,7 +78,7 @@ body {
 	height: 1.15em;
 	margin-right: 0.5em;
 	vertical-align: -0.2em;
-	background: url("favicon.svg?v=3") center / contain no-repeat;
+	background: url("favicon.svg?v=5") center / contain no-repeat;
 }
 
 nav {
@@ -419,18 +411,12 @@ th {
 
 .button:hover,
 .button:focus-visible {
-	filter: brightness(1.12);
+	background: #dcebf8;
 }
 
 .hero .button {
 	background: #ffffff;
 	color: #0e3a66;
-}
-
-.hero .button:hover,
-.hero .button:focus-visible {
-	filter: none;
-	background: #dcebf8;
 }
 
 .cta-note {
