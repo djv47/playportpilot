@@ -160,7 +160,7 @@ main.wrap::before {
 	height: 1.15em;
 	margin-right: 0.5em;
 	vertical-align: -0.2em;
-	background: url("favicon.svg?v=7") center / contain no-repeat;
+	background: url("favicon.svg?v=8") center / contain no-repeat;
 }
 
 nav {
